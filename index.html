@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Prank Generator - Le Générateur de Farces Viral</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <meta name="description" content="Créez des conversations WhatsApp fake réalistes pour vos farces ! Générateur viral avec notifications en temps réel.">
+</head>
+<body>
+    <div class="background-animation"></div>
+    
+    <!-- Header avec effet néon -->
+    <header class="hero-section">
+        <div class="container">
+            <div class="logo">
+                <div class="whatsapp-logo">📱</div>
+                <h1><span class="neon-text">WhatsApp</span> <span class="prank-text">Prank Generator</span></h1>
+            </div>
+            <p class="hero-subtitle">Le générateur de farces le plus viral du web ! 🔥</p>
+            <div class="stats-counter">
+                <div class="stat">
+                    <span class="counter" data-target="2847392">0</span>
+                    <p>Farces créées</p>
+                </div>
+                <div class="stat">
+                    <span class="counter" data-target="156743">0</span>
+                    <p>Utilisateurs actifs</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation des modes -->
+    <nav class="mode-selector">
+        <div class="container">
+            <button class="mode-btn active" data-mode="conversation">
+                💬 Conversation Fake
+            </button>
+            <button class="mode-btn" data-mode="notification">
+                🔔 Notifications
+            </button>
+            <button class="mode-btn" data-mode="stories">
+                🎭 Scénarios Viraux
+            </button>
+            <button class="mode-btn" data-mode="live">
+                ⚡ Mode Live
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mode Conversation -->
+    <main class="main-content">
+        <div class="mode-content active" id="conversation-mode">
+            <div class="container">
+                <div class="generator-layout">
+                    <!-- Panneau de configuration -->
+                    <div class="config-panel">
+                        <h2>🎨 Personnaliser votre farce</h2>
+                        
+                        <div class="config-section">
+                            <label>Nom du contact :</label>
+                            <input type="text" id="contact-name" placeholder="Ex: Maman 👩" value="Maman 👩">
+                        </div>
+
+                        <div class="config-section">
+                            <label>Photo de profil :</label>
+                            <div class="avatar-selector">
+                                <div class="avatar-option active" data-avatar="👩">👩</div>
+                                <div class="avatar-option" data-avatar="👨">👨</div>
+                                <div class="avatar-option" data-avatar="👦">👦</div>
+                                <div class="avatar-option" data-avatar="👧">👧</div>
+                                <div class="avatar-option" data-avatar="🤖">🤖</div>
+                                <div class="avatar-option" data-avatar="😎">😎</div>
+                            </div>
+                        </div>
+
+                        <div class="config-section">
+                            <label>Type de conversation :</label>
+                            <select id="conversation-type">
+                                <option value="custom">Personnalisée</option>
+                                <option value="urgent">Message urgent</option>
+                                <option value="romantic">Message romantique</option>
+                                <option value="business">Professionnel</option>
+                                <option value="funny">Drôle</option>
+                            </select>
+                        </div>
+
+                        <div class="message-composer">
+                            <div class="message-input-group">
+                                <input type="text" id="message-text" placeholder="Tapez votre message...">
+                                <select id="message-sender">
+                                    <option value="contact">Contact</option>
+                                    <option value="me">Moi</option>
+                                </select>
+                                <button id="add-message" class="btn-add">Ajouter</button>
+                            </div>
+                            <div class="quick-messages">
+                                <span class="quick-msg" data-msg="Où es-tu ?? 😰">Où es-tu ?? 😰</span>
+                                <span class="quick-msg" data-msg="URGENT ! Appelle-moi !">URGENT ! Appelle-moi !</span>
+                                <span class="quick-msg" data-msg="Tu me manques... 💕">Tu me manques... 💕</span>
+                                <span class="quick-msg" data-msg="J'ai une surprise pour toi 🎁">J'ai une surprise pour toi 🎁</span>
+                            </div>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button id="generate-screenshot" class="btn-primary">📸 Générer Screenshot</button>
+                            <button id="share-prank" class="btn-secondary">🚀 Partager</button>
+                            <button id="reset-chat" class="btn-danger">🗑️ Reset</button>
+                        </div>
+                    </div>
+
+                    <!-- Prévisualisation WhatsApp -->
+                    <div class="whatsapp-mockup">
+                        <div class="phone-frame">
+                            <div class="whatsapp-header">
+                                <div class="header-content">
+                                    <div class="back-arrow">←</div>
+                                    <div class="contact-info">
+                                        <div class="avatar" id="preview-avatar">👩</div>
+                                        <div class="contact-details">
+                                            <div class="name" id="preview-name">Maman 👩</div>
+                                            <div class="status">en ligne</div>
+                                        </div>
+                                    </div>
+                                    <div class="header-actions">
+                                        <span>📞</span>
+                                        <span>📹</span>
+                                        <span>⋮</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="chat-background">
+                                <div class="messages-container" id="messages-container">
+                                    <!-- Messages seront ajoutés dynamiquement -->
+                                </div>
+                            </div>
+
+                            <div class="message-input-bar">
+                                <span class="emoji-btn">😊</span>
+                                <input type="text" placeholder="Tapez un message" disabled>
+                                <span class="attach-btn">📎</span>
+                                <span class="voice-btn">🎤</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mode Notifications -->
+        <div class="mode-content" id="notification-mode">
+            <div class="container">
+                <div class="notification-generator">
+                    <h2>🔔 Générateur de Notifications Fake</h2>
+                    <div class="notification-controls">
+                        <div class="control-group">
+                            <label>Type de notification :</label>
+                            <select id="notification-type">
+                                <option value="message">Message</option>
+                                <option value="call">Appel manqué</option>
+                                <option value="group">Message de groupe</option>
+                                <option value="status">Story vue</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label>Expéditeur :</label>
+                            <input type="text" id="notif-sender" placeholder="Nom du contact">
+                        </div>
+                        <div class="control-group">
+                            <label>Contenu :</label>
+                            <input type="text" id="notif-content" placeholder="Contenu du message">
+                        </div>
+                        <div class="control-group">
+                            <label>Heure :</label>
+                            <input type="time" id="notif-time">
+                        </div>
+                        <button id="show-notification" class="btn-primary">📱 Afficher Notification</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mode Scénarios -->
+        <div class="mode-content" id="stories-mode">
+            <div class="container">
+                <h2>🎭 Scénarios Viraux Pré-faits</h2>
+                <div class="scenarios-grid">
+                    <div class="scenario-card" data-scenario="lottery">
+                        <div class="scenario-icon">🎰</div>
+                        <h3>Gagnant Loto</h3>
+                        <p>Faire croire que vous avez gagné au loto</p>
+                        <button class="use-scenario">Utiliser</button>
+                    </div>
+                    <div class="scenario-card" data-scenario="celebrity">
+                        <div class="scenario-icon">⭐</div>
+                        <h3>Contact Célébrité</h3>
+                        <p>Conversation avec une star</p>
+                        <button class="use-scenario">Utiliser</button>
+                    </div>
+                    <div class="scenario-card" data-scenario="emergency">
+                        <div class="scenario-icon">🚨</div>
+                        <h3>Fausse Urgence</h3>
+                        <p>Message d'urgence dramatique</p>
+                        <button class="use-scenario">Utiliser</button>
+                    </div>
+                    <div class="scenario-card" data-scenario="boss">
+                        <div class="scenario-icon">💼</div>
+                        <h3>Patron en Colère</h3>
+                        <p>Messages de votre chef</p>
+                        <button class="use-scenario">Utiliser</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mode Live -->
+        <div class="mode-content" id="live-mode">
+            <div class="container">
+                <h2>⚡ Mode Live - Farce en Temps Réel</h2>
+                <div class="live-controls">
+                    <p>Simulez des messages qui arrivent en temps réel !</p>
+                    <button id="start-live" class="btn-primary">🚀 Démarrer Mode Live</button>
+                    <div class="live-status">
+                        <span class="status-indicator"></span>
+                        <span>Prêt à démarrer</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Notification overlay pour les fausses notifications -->
+    <div class="notification-overlay" id="notification-overlay">
+        <div class="fake-notification">
+            <div class="notif-icon">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2325D366' d='M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.085'/%3E%3C/svg%3E" alt="WhatsApp">
+            </div>
+            <div class="notif-content">
+                <div class="notif-title">WhatsApp</div>
+                <div class="notif-text">
+                    <span class="sender">Maman</span>: Où es-tu ?? 😰
+                </div>
+                <div class="notif-time">maintenant</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

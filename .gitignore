@@ -1,0 +1,129 @@
+# ============ FICHIERS SYSTÈME ============
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# ============ ENVIRONNEMENT DE DÉVELOPPEMENT ============
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.settings/
+.classpath
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# ============ DÉPENDANCES (si ajoutées plus tard) ============
+node_modules/
+jspm_packages/
+bower_components/
+vendor/
+
+# Package files
+package-lock.json
+yarn.lock
+composer.lock
+
+# ============ BUILD & CACHE ============
+dist/
+build/
+.cache/
+.parcel-cache/
+.next/
+.nuxt/
+.vuepress/dist/
+
+# ============ ENVIRONNEMENT ============
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# ============ FICHIERS TEMPORAIRES ============
+tmp/
+temp/
+*.tmp
+*.temp
+*.bak
+*.backup
+*.orig
+
+# ============ SÉCURITÉ ============
+*.key
+*.pem
+*.p12
+*.crt
+*.csr
+config/database.yml
+config/secrets.yml
+
+# ============ ANALYTICS & TRACKING ============
+.analytics/
+google*.html
+*.tracking.js
+
+# ============ TESTING ============
+coverage/
+.nyc_output/
+test-results/
+playwright-report/
+
+# ============ DOCUMENTATION BUILDS ============
+docs/_build/
+site/
+
+# ============ DÉPLOIEMENT ============
+.netlify/
+.vercel/
+.firebase/
+
+# Garder seulement les fichiers essentiels du projet :
+# ✅ index.html
+# ✅ styles.css  
+# ✅ script.js
+# ✅ README.md
+# ✅ netlify.toml
